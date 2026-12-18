@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FBLA Organizational Leadership Study Guide</title>
+<style>
+  :root{--bg:#f5f6fa;--card:#fff;--ink:#1d2433;--muted:#5d6779;--line:#dfe3ea;--brand:#1f4e9c;--brand2:#e8eefa;--ok:#1e7a46;--okbg:#e6f4ec;--bad:#b3261e;--badbg:#fbe9e7;--warn:#a86200}
+  @media (prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1e222b;--ink:#e8ebf1;--muted:#9aa3b2;--line:#323846;--brand:#7aa7ff;--brand2:#243150;--ok:#5fd18f;--okbg:#17321f;--bad:#ff8a80;--badbg:#3a1d1b;--warn:#f0b35a}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 16px}
+  @media (prefers-color-scheme:dark){header{background:#1b2c52}}
+  header h1{margin:0;font-size:1.3rem}
+  header p{margin:4px 0 0;opacity:.85;font-size:.9rem}
+  main{max-width:760px;margin:0 auto;padding:16px}
+  nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  nav button{flex:1 1 140px;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-weight:600;cursor:pointer;font-size:.95rem}
+  nav button.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  select,.btn{padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.9rem}
+  .btn{cursor:pointer;font-weight:600}
+  .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand);background:var(--brand2);padding:3px 9px;border-radius:99px;margin-bottom:10px}
+  .meta{color:var(--muted);font-size:.85rem}
+  .flash{min-height:260px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;user-select:none}
+  .flash .q{font-size:1.15rem;font-weight:600}
+  .flash .a{font-size:1.1rem;font-weight:700;color:var(--ok);margin-bottom:8px}
+  .flash .hintline{margin-top:16px;color:var(--muted);font-size:.85rem}
+  .progress{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0 14px}
+  .progress div{height:100%;background:var(--brand);transition:width .2s}
+  .q{font-size:1.08rem;font-weight:600;margin:0 0 14px}
+  .opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:.98rem;cursor:pointer}
+  .opt:hover:not(:disabled){border-color:var(--brand)}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt:disabled{cursor:default}
+  .feedback{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:.95rem}
+  .feedback.ok{background:var(--okbg)} .feedback.bad{background:var(--badbg)}
+  .feedback b{display:block;margin-bottom:4px}
+  .hint{color:var(--warn);font-size:.9rem;margin-top:8px}
+  .row{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .big{font-size:2.4rem;font-weight:800;margin:6px 0}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem}
+  td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+  .missed{margin-top:14px}
+  .missed details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+  .missed summary{cursor:pointer;font-weight:600}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700}
+  .star{color:var(--warn)}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+  kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:.8rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>FBLA Organizational Leadership: Study Guide</h1>
+  <p>Flashcards · Quiz · Scenario Challenge · Practice Test</p>
+</header>
+<main>
+  <nav>
+    <button data-mode="flash" class="active">Flashcards</button>
+    <button data-mode="quiz">Quiz (Basics)</button>
+    <button data-mode="scen">Scenario Challenge</button>
+    <button data-mode="test">Practice Test</button>
+  </nav>
+  <div id="app"></div>
+</main>
+<footer>Progress and "shaky" marks are saved in this browser only. Keyboard: <kbd>Space</kbd> flip · <kbd>←</kbd><kbd>→</kbd> move · <kbd>1</kbd>–<kbd>4</kbd> answer</footer>
+
+<script>
+/* Each item: [topic, prompt, [correct answer first, ...distractors], explanation, hint?]
+   Answer choices are shuffled automatically when shown. */
+const TOPICS = ["Networking","Negotiation","Stakeholders","Intro to HRM","High-Performance HRM","Motivation","Critical Thinking","Problem-Solving","Decision Quality","Coping with Stress","Organizational Stressors"];
+
+const BASICS = [
+["Networking","What is 'social capital'?",["The value and resources you can reach through your relationships","Money raised from friends and family","The owner's share of the business","The number of social media followers a business has"],"Social capital is the trust, information, and opportunities that come from your network. Entrepreneurs use it to find advice, customers, partners, and funding."],
+["Networking","According to the 'strength of weak ties' idea, why are acquaintances valuable?",["They connect you to new information and circles your close friends don't reach","They are more loyal than close friends","They will lend money at lower interest","They share the same information as your inner circle"],"Close ties tend to know the same things you know. Weak ties, meaning acquaintances, bridge you to new groups, so they're often the source of job leads and business opportunities."],
+["Networking","What is an elevator pitch?",["A brief, 30–60 second summary of who you are and what your venture offers","A full written business plan","A paid advertisement","A formal investor contract"],"It's a short, memorable introduction that you can deliver in the time an elevator ride takes. It's a key networking tool."],
+["Networking","Which practice best builds a lasting professional network?",["Offering value and following up regularly (reciprocity)","Contacting people only when you need something","Collecting as many business cards as possible","Relying only on online connections"],"Networks grow through reciprocity: helping others, keeping in touch, and building trust over time. Mentors, advisory boards, and industry associations are also key network sources."],
+["Negotiation","What does BATNA stand for?",["Best Alternative To a Negotiated Agreement","Basic Agreement To Negotiate Anything","Bargaining Approach To New Arrangements","Bottom-line Target Negotiation Amount"],"Your BATNA is what you'll do if the talks fail. A stronger BATNA gives you more power in the negotiation."],
+["Negotiation","Distributive bargaining vs. integrative bargaining: which statement is correct?",["Distributive is win-lose over a fixed 'pie'; integrative is win-win and expands the pie","Distributive is win-win; integrative is win-lose","They are the same thing","Distributive is only used in legal disputes"],"Distributive bargaining splits fixed resources, as in haggling over a car price. Integrative bargaining looks for creative solutions that satisfy both sides' underlying interests."],
+["Negotiation","What is the 'bargaining zone' (ZOPA)?",["The overlap between each party's reservation (walk-away) points, where a deal is possible","The room where negotiation takes place","The first offer made","The deadline for reaching agreement"],"ZOPA stands for Zone of Possible Agreement. If the seller's minimum is above the buyer's maximum, there is no ZOPA and no deal."],
+["Negotiation","A first offer that strongly shapes the rest of the negotiation is an example of:",["Anchoring","BATNA","Mediation","Arbitration"],"Anchoring is a bias in which people rely too much on the first number they hear. In contrast, a mediator suggests solutions without binding power, while an arbitrator's decision is binding."],
+["Stakeholders","What is a stakeholder?",["Any person or group affected by, or able to affect, the organization's actions","Only people who own stock","Only employees","Only the board of directors"],"Stakeholders include employees, customers, suppliers, owners/shareholders, communities, government, and the environment. Shareholders are just one type."],
+["Stakeholders","Shareholder theory vs. stakeholder theory: which statement is correct?",["Shareholder theory: maximize owner profit (Friedman). Stakeholder theory: balance the interests of everyone affected (Freeman).","Shareholder theory: balance all groups. Stakeholder theory: maximize profit.","Both theories say only legal duties matter","Both reject profit as a goal"],"Milton Friedman argued that a business's social responsibility is to increase profits within the law. R. Edward Freeman argued that managers must weigh the claims of all stakeholders."],
+["Stakeholders","When weighing competing stakeholder claims, which three attributes determine how 'salient' (important) a stakeholder is?",["Power, legitimacy, and urgency","Size, wealth, and age","Volume, frequency, and tone","Votes, shares, and seats"],"The stakeholder salience model asks three questions: Can they influence the firm (power)? Is their claim valid (legitimacy)? Does it need immediate attention (urgency)? Memory hook: P-L-U."],
+["Stakeholders","A company asks which choice produces the greatest good for the greatest number of stakeholders. Which ethical approach is this?",["Utilitarianism","Rights-based ethics","Virtue ethics","Ethical egoism"],"Utilitarianism judges an action by its consequences. Rights-based ethics protects individual rights regardless of outcome. Virtue ethics asks what a person of good character would do."],
+["Intro to HRM","What is human resource management (HRM)?",["The process of acquiring, training, developing, motivating, and keeping employees","Only processing payroll","Only hiring new workers","Only disciplining and firing employees"],"HRM covers the full employee life cycle: planning, recruiting, selecting, training, appraising, compensating, and retaining people."],
+["Intro to HRM","A job description lists ___, while a job specification lists ___.",["the duties of the job; the skills and qualifications a person needs to do it","the qualifications needed; the duties of the job","the pay; the benefits","Both list the same information"],"Both come from job analysis. The description is about the JOB (tasks and conditions). The specification is about the PERSON (education, skills, experience)."],
+["Intro to HRM","What is the first step in HR planning?",["Job analysis, followed by forecasting demand for and supply of workers","Training","Terminations","Performance appraisal"],"HR planning starts by analyzing jobs and forecasting how many and what kinds of employees will be needed. The organization then compares that with the available supply."],
+["Intro to HRM","Which laws are key in the U.S. for preventing workplace discrimination?",["Title VII of the Civil Rights Act, the ADEA, and the ADA, enforced by the EEOC","The Sarbanes-Oxley Act only","OSHA only","There are no federal laws on this"],"Title VII bans discrimination based on race, color, religion, sex, and national origin. The ADEA protects workers aged 40 and older, and the ADA protects people with disabilities. The EEOC enforces these laws."],
+["High-Performance HRM","Internal recruiting vs. external recruiting: which statement is correct?",["Internal fills jobs from current employees (promotions, transfers); external brings in outsiders (job boards, colleges)","Internal means using agencies; external means promotions","There is no difference","Internal recruiting is only for temporary jobs"],"Internal recruiting boosts morale and costs less. External recruiting brings in new ideas and skills."],
+["High-Performance HRM","Which training method takes place in a simulated work area set up away from the actual job?",["Vestibule training","On-the-job training","Job rotation","Mentoring"],"Vestibule training uses a replica of the workplace. On-the-job training happens while doing the real job. Apprenticeship combines classroom learning with on-the-job work."],
+["High-Performance HRM","What is a 360-degree performance appraisal?",["Feedback from supervisors, peers, subordinates, and sometimes customers","Feedback only from the boss","A self-evaluation only","A review done 360 days after hiring"],"It gives a full-circle view of performance from many sources, which reduces one person's bias."],
+["High-Performance HRM","Which of these is direct compensation?",["Wages, salary, commissions, and bonuses","Health insurance","Paid vacation","A retirement plan"],"Direct compensation is money paid for work. Benefits such as insurance, paid time off, and retirement plans are indirect compensation."],
+["Motivation","In Maslow's hierarchy, what is the correct order of needs from bottom to top?",["Physiological → Safety → Social → Esteem → Self-actualization","Safety → Physiological → Esteem → Social → Self-actualization","Esteem → Social → Safety → Physiological → Self-actualization","Self-actualization → Esteem → Social → Safety → Physiological"],"Lower needs must be mostly met before higher needs motivate. Memory hook: 'Please Stop Sending Every Song' for Physiological, Safety, Social, Esteem, Self-actualization."],
+["Motivation","In Herzberg's two-factor theory, which factors only prevent dissatisfaction but don't motivate?",["Hygiene factors, such as pay, working conditions, company policy, and supervision","Motivators, such as achievement and recognition","Esteem needs","SMART goals"],"Hygiene factors are about the job context. When they're missing, workers are dissatisfied, but adding them doesn't create motivation. Motivators come from the job content: achievement, recognition, the work itself, responsibility, and growth."],
+["Motivation","A manager believes workers dislike work and must be closely controlled. Which McGregor theory is this?",["Theory X","Theory Y","Theory Z","Expectancy theory"],"Theory X is a negative view of workers. Theory Y assumes people are self-motivated and want responsibility. Theory Z (Ouchi) is the Japanese-style approach of long-term employment and group decision-making."],
+["Motivation","An employee compares their pay-to-effort ratio with a coworker's and feels underpaid. Which theory explains this?",["Equity theory","Expectancy theory","Goal-setting theory","Maslow's hierarchy"],"Equity theory is about fairness compared with others. Expectancy theory (Vroom) says motivation = expectancy (effort leads to performance) × instrumentality (performance leads to a reward) × valence (the reward is valued). Goal-setting theory says specific, challenging goals boost performance."],
+["Critical Thinking","What is critical thinking?",["Objectively analyzing evidence, assumptions, and reasoning to reach a well-supported judgment","Finding fault with others' ideas","Trusting your first instinct","Memorizing facts quickly"],"Critical thinking means questioning assumptions, judging how credible sources are, considering other viewpoints, and drawing logical conclusions."],
+["Critical Thinking","'Everyone in our industry is doing it, so it must be right.' Which fallacy is this?",["Bandwagon (appeal to popularity)","Straw man","Ad hominem","False dilemma"],"Bandwagon assumes something is true because it's popular. In contrast, ad hominem attacks the person, straw man distorts the other argument, and false dilemma offers only two options when more exist."],
+["Critical Thinking","A critical thinker reviewing a report should FIRST check:",["Whether the source is credible and the evidence supports the conclusion","How long the report is","Whether it agrees with their own opinion","Whether it is professionally formatted"],"Evaluate the source, the evidence, and the logic. Agreeing with your own view is confirmation bias, not critical thinking."],
+["Critical Thinking","What is the difference between a fact and an assumption?",["A fact can be verified; an assumption is accepted as true without proof","An assumption can be verified; a fact cannot","They mean the same thing","A fact is a strongly held opinion"],"Spotting hidden assumptions is a core critical-thinking skill, because bad assumptions lead to bad conclusions."],
+["Problem-Solving","What is the first step in the problem-solving process?",["Identify and define the problem","Generate alternatives","Implement the solution","Evaluate the results"],"The steps are: (1) define the problem, (2) analyze its causes, (3) generate alternatives, (4) evaluate and choose, (5) implement, and (6) monitor and evaluate. A poorly defined problem leads to solving the wrong thing."],
+["Problem-Solving","Which tool helps find the root cause by asking 'why' repeatedly?",["The 5 Whys technique","SWOT analysis","A Gantt chart","A PERT chart"],"The 5 Whys and the fishbone (Ishikawa, or cause-and-effect) diagram are root-cause tools. They help you treat the cause, not just the symptom."],
+["Problem-Solving","Generating many possible ideas without judging them is called:",["Divergent thinking (brainstorming)","Convergent thinking","Satisficing","Groupthink"],"Divergent thinking spreads out to create many options. Convergent thinking then narrows them down to the best solution."],
+["Problem-Solving","Programmed decisions vs. nonprogrammed decisions: which statement is correct?",["Programmed decisions are routine with set rules; nonprogrammed decisions are new or unique and need judgment","Programmed decisions are unique; nonprogrammed decisions are routine","Programmed decisions are made only by computers","There is no difference"],"Reordering supplies is a programmed decision. Entering a new market is nonprogrammed. Upper managers mostly make nonprogrammed decisions."],
+["Decision Quality","Choosing the first option that is 'good enough' instead of the best one is called:",["Satisficing (bounded rationality)","Optimizing","Anchoring","The Delphi technique"],"Herbert Simon's bounded rationality says that limited time, information, and brainpower lead people to satisfice. The rational model assumes full information and optimizing."],
+["Decision Quality","A manager keeps funding a failing project because so much has already been spent. What bias is this?",["Escalation of commitment (sunk-cost trap)","Confirmation bias","Availability bias","Halo effect"],"Money already spent is sunk and shouldn't drive future decisions. Confirmation bias means seeking only information that agrees with you. Availability bias means overweighting recent or vivid examples."],
+["Decision Quality","What is groupthink?",["Pressure for agreement in a close-knit group that blocks critical evaluation of ideas","Effective team brainstorming","Majority voting","An anonymous expert survey"],"To prevent groupthink, assign a devil's advocate, invite outside experts, encourage dissent, and have the leader hold back their opinion at first."],
+["Decision Quality","Which technique has members write ideas independently, share them one at a time, and then rank them silently?",["Nominal group technique","Delphi technique","Brainstorming","Devil's advocacy"],"The nominal group technique keeps the group from being dominated by a few voices. The Delphi technique gathers anonymous expert opinions through several rounds of questionnaires, without any meeting."],
+["Coping with Stress","What are the three stages of Selye's General Adaptation Syndrome, in order?",["Alarm → Resistance → Exhaustion","Resistance → Alarm → Exhaustion","Exhaustion → Alarm → Recovery","Denial → Anger → Acceptance"],"In the alarm stage, the body detects the threat (fight or flight). In resistance, it adapts and fights the stressor. Exhaustion follows if the stress lasts too long, leading to burnout and illness. Memory hook: A-R-E."],
+["Coping with Stress","Which personality type is competitive, impatient, and time-urgent, and more prone to stress?",["Type A","Type B","Hardy personality","Introvert"],"Type B people are relaxed and patient. A 'hardy' personality, with a strong sense of commitment, control, and challenge, handles stress better."],
+["Coping with Stress","Which of these is an INDIVIDUAL coping strategy?",["Exercise, time management, relaxation, and social support","A company Employee Assistance Program","Redesigning jobs","An employer wellness program"],"Individuals manage stress through exercise, rest, time management, and support networks. Organizations manage it through EAPs, wellness programs, job redesign, flexible schedules, and clear roles."],
+["Coping with Stress","Moderate stress can improve performance, while too little or too much hurts it. What is this called?",["The Yerkes-Dodson law (inverted-U)","General Adaptation Syndrome","Burnout","The Hawthorne effect"],"Positive stress is called eustress; negative stress is called distress. Burnout is emotional exhaustion from long-term stress."],
+["Organizational Stressors","An employee is unclear about what their job responsibilities are. This is:",["Role ambiguity","Role conflict","Role overload","Role underload"],"Role ambiguity means unclear expectations. Role conflict means competing demands, such as two bosses wanting different things. Role overload means too much work for the available time."],
+["Organizational Stressors","Two managers give an employee contradictory instructions. This is:",["Role conflict","Role ambiguity","Role overload","Eustress"],"Role conflict happens when meeting one demand makes it hard to meet another."],
+["Organizational Stressors","Which of these is an ORGANIZATIONAL source of stress?",["Poor job design, heavy workload, toxic culture, organizational change, and poor working conditions","Family problems","Personal financial worries","A Type A personality"],"Organizational stressors come from tasks, roles, relationships, leadership style, structure, and changes such as layoffs or mergers. Family and money worries are personal stressors."],
+["Organizational Stressors","Which organizational outcome is commonly linked to high workplace stress?",["Higher absenteeism, turnover, and lower productivity","Automatically higher profits","Greater employee loyalty","No measurable effect"],"Stress shows up physically (illness), psychologically (anxiety, low job satisfaction), and in behavior (absenteeism, turnover, accidents). This is why companies invest in reducing it."]
+];
+
+const SCENARIOS = [
+["Networking","Maya is launching a bakery. Her family and close friends are supportive but have no business contacts. At a chamber of commerce mixer, she meets a coffee-shop owner she barely knows who later introduces her to a wholesale buyer. This best illustrates:",["The strength of weak ties","The value of strong ties","Bootstrapping","Franchising"],"The acquaintance bridged Maya to a new network her close circle couldn't reach. Strong ties offer emotional support but often carry overlapping information.","How well does Maya know the coffee-shop owner?"],
+["Networking","Jordan attends five networking events, collects 60 business cards, but never contacts anyone afterward. Six months later, no one remembers him. His biggest mistake was:",["Failing to follow up and offer value to build relationships","Attending too few events","Not printing enough business cards","Having an elevator pitch that was too short"],"A network is built on ongoing, two-way relationships, not on the number of contacts. Following up and offering help (reciprocity) turns contacts into a network."],
+["Negotiation","Priya is negotiating salary for a job. She already has a written offer of $58,000 from another company. The hiring manager offers $55,000. What is Priya's BATNA?",["The $58,000 offer from the other company","The $55,000 offer","The highest salary she plans to ask for","The industry average salary"],"Her BATNA is what she gets if this negotiation fails: the other offer. Since it is higher than $55,000, she has strong leverage and should not accept less than her alternative.","What happens if she walks away?"],
+["Negotiation","Two departments both want the only conference room on Friday. After talking, they learn Marketing needs the projector and Sales needs privacy. Marketing uses the room; Sales uses the manager's private office. This is an example of:",["Integrative bargaining focused on interests, not positions","Distributive bargaining","Compromise where both sides lose something","Avoidance"],"Both groups' positions were 'we want the room,' but their underlying interests (projector vs. privacy) could both be fully met. Finding that win-win is integrative bargaining."],
+["Negotiation","A seller will accept no less than $8,000 for a used truck. A buyer will pay no more than $7,500. Which statement is true?",["There is no zone of possible agreement, so no deal is likely unless someone's walk-away point changes","They will settle at $7,750","The buyer has the stronger BATNA","The seller should anchor at $7,500"],"A ZOPA exists only when the buyer's maximum is at or above the seller's minimum. Here $7,500 < $8,000, so the ranges don't overlap."],
+["Stakeholders","A factory can save $2 million a year by moving overseas. Shareholders would gain, but 800 local workers would lose their jobs and the town would lose its largest taxpayer. A manager who applies stakeholder theory would most likely:",["Weigh the claims of workers, the community, and shareholders before deciding, possibly seeking a plan that reduces harm","Move immediately, since profit is the only duty","Ignore shareholders entirely","Let the employees vote on the decision"],"Stakeholder theory doesn't reject profit. It requires balancing all affected groups. Moving immediately because profit is the only duty reflects shareholder (Friedman) theory."],
+["Stakeholders","A small neighborhood group has a valid complaint about factory noise but no power to force change. Suddenly, local news covers the story and the city council threatens fines. What changed in terms of stakeholder salience?",["The group gained power and urgency, making it a more salient stakeholder","The group lost legitimacy","Nothing; salience depends only on ownership","The group became shareholders"],"The group already had legitimacy. Media attention and government backing added power and urgency. Stakeholders with all three attributes demand the most attention.","Remember P-L-U."],
+["Stakeholders","A CEO refuses to sell customer data even though it would be profitable and legal, saying, 'Customers have a right to privacy no matter the payoff.' Which ethical framework is she using?",["Rights-based (deontological) ethics","Utilitarianism","Ethical egoism","Cultural relativism"],"'No matter the payoff' signals a duty or rights approach that ignores consequences. A utilitarian would weigh the total benefits against the harms."],
+["Intro to HRM","A company posts a software engineer opening. The posting lists 'write and test code, attend sprint meetings' and also 'bachelor's degree in computer science, 2 years of Python experience.' Which statement is accurate?",["The first part is the job description; the second part is the job specification","The first part is the job specification; the second part is the job description","Both parts are the job analysis itself","The second part is a performance appraisal standard"],"Duties describe the job, so they belong in the job description. Qualifications describe the ideal person, so they belong in the job specification. Both come out of the job analysis."],
+["Intro to HRM","HR forecasts that 15 employees will retire next year, while the company plans to grow by 10%. Current staff lack skills in data analytics. What should HR do FIRST?",["Compare forecasted demand with available supply to identify the staffing and skills gap","Immediately hire 15 new workers","Lay off employees without analytics skills","Raise everyone's salary"],"HR planning means forecasting demand, assessing supply, and then closing the gap through hiring, training, or restructuring. Acting before analyzing the gap skips a step."],
+["Intro to HRM","A manager rejects a qualified 52-year-old applicant, saying, 'We want someone young and energetic.' Which law is most likely violated?",["Age Discrimination in Employment Act (ADEA)","Americans with Disabilities Act (ADA)","Fair Labor Standards Act (FLSA)","Occupational Safety and Health Act"],"The ADEA protects workers aged 40 and older. The FLSA covers minimum wage and overtime, and OSHA covers workplace safety."],
+["High-Performance HRM","Airline pilots train in flight simulators before flying real planes. This is an example of:",["Vestibule (simulation) training","On-the-job training","Job rotation","Mentoring"],"Simulators replicate real working conditions away from the actual job. This is ideal when mistakes on the real job would be costly or dangerous."],
+["High-Performance HRM","Morale is low because employees feel they're never considered for promotions; outside hires keep getting the best jobs. Which change would MOST directly address this?",["Post openings internally first and promote from within when qualified candidates exist","Increase job board advertising","Give a one-time bonus","Switch to 360-degree reviews"],"Internal recruiting signals career growth and improves morale and retention. The other options don't address the root cause, which is a lack of advancement opportunity."],
+["High-Performance HRM","A supervisor rates an employee 'excellent' in every category because the employee is very friendly, even though their sales numbers are below target. This appraisal error is:",["The halo effect","Recency bias","Central tendency","Strictness (harshness) bias"],"The halo effect lets one positive trait color every rating. Recency bias overweights recent events. Central tendency rates everyone as average."],
+["Motivation","A company raises pay and improves the break room, and complaints drop. However, employees still aren't putting in extra effort. According to Herzberg, what should management do next?",["Add motivators such as recognition, challenging work, responsibility, and growth opportunities","Raise pay again","Add stricter supervision","Nothing, because the employees are now motivated"],"Pay and conditions are hygiene factors: they remove dissatisfaction but don't create motivation. Only motivators tied to the work itself drive extra effort.","Hygiene factors vs. motivators."],
+["Motivation","Sam would love the promotion offered for top sales, and he knows top sellers do get promoted. But he believes no amount of effort will make him a top seller in his weak territory. Which part of expectancy theory is low?",["Expectancy (effort → performance)","Instrumentality (performance → reward)","Valence (value of the reward)","Equity"],"Sam values the reward (high valence) and trusts that it will be given (high instrumentality), but he doesn't believe his effort can produce the performance. Because the formula multiplies, one low factor makes motivation low."],
+["Motivation","A new manager gives her team flexible schedules, asks for their ideas, and lets them set their own project goals. Her assumptions about workers most closely match:",["Theory Y","Theory X","Scientific management","Equity theory"],"Theory Y assumes people are self-directed and seek responsibility, so managers give autonomy. Theory X would lead to close control."],
+["Critical Thinking","A vendor says, 'Our software increased productivity 40% at a client company,' citing only one customer testimonial on its own website. A critical thinker should conclude:",["The evidence is weak: one self-selected, unverified source with a possible conflict of interest","The claim is proven because a number was given","Buy the software immediately","The vendor is definitely lying"],"Critical thinking judges source credibility, sample size, and bias. The claim isn't proven, but it isn't automatically false either. Seek independent evidence."],
+["Critical Thinking","In a meeting, Alex says, 'Either we cut the training budget or the company will go bankrupt.' Which flaw is in this reasoning?",["False dilemma: it ignores other options such as cutting other costs or raising revenue","Ad hominem","Bandwagon","Straw man"],"Presenting only two extreme choices when more exist is a false dilemma, also called either/or thinking."],
+["Problem-Solving","Customer complaints about late deliveries rose 30%. The manager immediately hires two more drivers, but complaints continue. Later, they discover the warehouse is loading trucks late. The manager's main error was:",["Skipping problem definition and root-cause analysis before choosing a solution","Not hiring enough drivers","Evaluating results too soon","Brainstorming too many options"],"The manager treated a symptom (late deliveries) instead of the cause (warehouse delays). Tools like the 5 Whys or a fishbone diagram would have found it."],
+["Decision Quality","A company has spent $4 million on a new app. Testing shows customers dislike it, and finishing will cost another $2 million. The VP says, 'We can't quit now, or the $4 million is wasted.' What's the best response?",["The $4 million is a sunk cost; decide based only on whether the future $2 million is likely to pay off","Finish the app to recover the $4 million","Double the budget to guarantee success","Delay the decision indefinitely"],"The VP's view is escalation of commitment. Past spending can't be recovered, so good decisions look forward at future costs and benefits only."],
+["Decision Quality","A tight-knit leadership team approves every proposal unanimously. No one raises concerns, and the CEO always shares her opinion first. Which fix would BEST reduce the risk?",["Assign a devil's advocate and have the CEO share her view last","Hold fewer meetings","Require unanimous votes","Add more team-bonding events"],"These are classic groupthink symptoms. Structured dissent and leader neutrality encourage critical evaluation. Requiring unanimous votes or more team bonding would make groupthink worse."],
+["Coping with Stress","For months, Leah has been working 60-hour weeks. She first felt energized and pushed hard, but now she is emotionally drained, often sick, and cynical about her job. Which stage of the General Adaptation Syndrome is she in?",["Exhaustion (leading to burnout)","Alarm","Resistance","Eustress"],"Long-term stress drains the body's resources. Being drained, often sick, and cynical are signs of exhaustion and burnout. Pushing hard at first was the resistance stage."],
+["Organizational Stressors","Nurses report that one supervisor wants faster patient discharges while another insists on longer patient education sessions, and they're also handling twice the normal patient load. Which pair of stressors is present?",["Role conflict and role overload","Role ambiguity and role underload","Eustress and role ambiguity","Type A personality and personal financial stress"],"Contradictory demands from two supervisors are role conflict. Twice the normal workload is role overload. Organizational fixes include clear priorities, consistent chain of command, and proper staffing."]
+];
+
+const toObj = (arr, set) => arr.map((r,i)=>({id:set+i,topic:r[0],q:r[1],opts:r[2],correct:r[2][0],exp:r[3],hint:r[4]||"",set}));
+const ALL = [...toObj(BASICS,"b"),...toObj(SCENARIOS,"s")];
+
+/* ---------- storage (safe) ---------- */
+const store = {
+  get(k,d){try{const v=localStorage.getItem("fbla_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("fbla_"+k,JSON.stringify(v))}catch(e){}}
+};
+let shaky = new Set(store.get("shaky",[]));
+const saveShaky = ()=>store.set("shaky",[...shaky]);
+
+const shuffle = a => {a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const app = document.getElementById("app");
+let mode = "flash", state = {}, timerId = null;
+
+function topicSelect(id, val, extra=""){
+  return `<select id="${id}"><option value="all">All topics</option>${extra}${TOPICS.map(t=>`<option ${t===val?"selected":""}>${t}</option>`).join("")}</select>`;
+}
+
+/* ---------- FLASHCARDS ---------- */
+function startFlash(topic="all", deck="b", onlyShaky=false){
+  let cards = ALL.filter(c=>(deck==="both"||c.set===deck) && (topic==="all"||c.topic===topic) && (!onlyShaky||shaky.has(c.id)));
+  state = {kind:"flash",topic,deck,onlyShaky,cards,i:0,flipped:false};
+  renderFlash();
+}
+function renderFlash(){
+  const s=state, c=s.cards[s.i];
+  let html = `<div class="bar">${topicSelect("ft",s.topic)}
+    <select id="fd"><option value="b" ${s.deck==="b"?"selected":""}>Basic cards</option><option value="s" ${s.deck==="s"?"selected":""}>Scenario cards</option><option value="both" ${s.deck==="both"?"selected":""}>Both sets</option></select>
+    <label class="meta"><input type="checkbox" id="fs" ${s.onlyShaky?"checked":""}> Shaky only (${shaky.size})</label>
+    <button class="btn" id="fshuf">Shuffle</button></div>`;
+  if(!c){ app.innerHTML = html+`<div class="panel">No cards here. ${s.onlyShaky?"You haven't marked any cards as shaky for this filter.":""}</div>`; bindFlashBar(); return; }
+  html += `<div class="meta">Card ${s.i+1} of ${s.cards.length}</div><div class="progress"><div style="width:${(s.i+1)/s.cards.length*100}%"></div></div>
+  <div class="panel flash" id="card"><span class="tag">${c.topic}</span>
+  ${!s.flipped ? `<div class="q">${esc(c.q)}</div><div class="hintline">Tap the card to see the answer</div>`
+               : `<div class="a">✓ ${esc(c.correct)}</div><div>${esc(c.exp)}</div>`}
+  </div>
+  <div class="row"><button class="btn" id="prev" ${s.i===0?"disabled":""}>← Prev</button>
+  <button class="btn" id="mark">${shaky.has(c.id)?'<span class="star">★</span> Marked shaky':'☆ Mark as shaky'}</button>
+  <button class="btn primary" id="next" ${s.i===s.cards.length-1?"disabled":""}>Next →</button></div>`;
+  app.innerHTML = html; bindFlashBar();
+  document.getElementById("card").onclick=()=>{s.flipped=!s.flipped;renderFlash()};
+  document.getElementById("prev").onclick=()=>move(-1);
+  document.getElementById("next").onclick=()=>move(1);
+  document.getElementById("mark").onclick=()=>{shaky.has(c.id)?shaky.delete(c.id):shaky.add(c.id);saveShaky();renderFlash()};
+}
+function bindFlashBar(){
+  const s=state;
+  document.getElementById("ft").onchange=e=>startFlash(e.target.value,s.deck,s.onlyShaky);
+  document.getElementById("fd").onchange=e=>startFlash(s.topic,e.target.value,s.onlyShaky);
+  document.getElementById("fs").onchange=e=>startFlash(s.topic,s.deck,e.target.checked);
+  document.getElementById("fshuf").onclick=()=>{s.cards=shuffle(s.cards);s.i=0;s.flipped=false;renderFlash()};
+}
+function move(d){const s=state;const n=s.i+d;if(n<0||n>=s.cards.length)return;s.i=n;s.flipped=false;renderFlash()}
+
+/* ---------- QUIZ (shared by quiz / scenario / test) ---------- */
+function quizSetup(kind){
+  const titles={quiz:"Quiz: Basics",scen:"Scenario Challenge",test:"Practice Test"};
+  const best = store.get("best_"+kind,null);
+  let opts = kind==="test"
+    ? `<p>A mixed test drawn from both sets. Feedback is shown at the end, like the real exam.</p>
+       <div class="bar"><label>Questions: <select id="qn"><option>25</option><option selected>50</option><option value="68">All 68</option></select></label>
+       <label>Timer: <select id="qt"><option value="0">Off</option><option value="30">30 min</option><option value="50" selected>50 min</option></select></label></div>`
+    : `<p>Instant feedback after each question. Answer choices are shuffled every time.</p><div class="bar">${topicSelect("qtopic","all",`<option value="shaky">★ Shaky cards only (${shaky.size})</option>`)}
+       <label><input type="checkbox" id="qshuf" checked> Shuffle question order</label></div>`;
+  app.innerHTML = `<div class="panel"><h2 style="margin-top:0">${titles[kind]}</h2>${opts}
+    ${best?`<p class="meta">Best score so far: ${best}%</p>`:""}
+    <button class="btn primary" id="go">Start</button></div>`;
+  document.getElementById("go").onclick=()=>{
+    let pool, timed=0, instant=true;
+    if(kind==="test"){
+      pool = shuffle(ALL).slice(0, +document.getElementById("qn").value);
+      timed = +document.getElementById("qt").value; instant=false;
+    } else {
+      const set = kind==="quiz"?"b":"s";
+      const t = document.getElementById("qtopic").value;
+      pool = ALL.filter(c=>c.set===set && (t==="all"||(t==="shaky"?shaky.has(c.id):c.topic===t)));
+      if(document.getElementById("qshuf").checked) pool=shuffle(pool);
+    }
+    if(!pool.length){alert("No questions match that filter.");return}
+    runQuiz(kind,pool,instant,timed);
+  };
+}
+function runQuiz(kind,pool,instant,timedMin){
+  clearInterval(timerId);
+  state = {kind,pool:pool.map(c=>({...c,shown:shuffle(c.opts)})),i:0,answers:{},instant,end:timedMin?Date.now()+timedMin*60000:0,showHint:false};
+  if(state.end){timerId=setInterval(()=>{const el=document.getElementById("tmr");if(!el)return;const left=state.end-Date.now();if(left<=0){clearInterval(timerId);finishQuiz();}else el.textContent=fmt(left)},1000)}
+  renderQ();
+}
+const fmt = ms => {const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function renderQ(){
+  const s=state, c=s.pool[s.i], picked=s.answers[c.id];
+  const answered = picked!==undefined;
+  const reveal = answered && s.instant;
+  let h = `<div class="bar" style="justify-content:space-between"><span class="meta">Question ${s.i+1} of ${s.pool.length}</span>
+    ${s.end?`<span class="timer" id="tmr">${fmt(s.end-Date.now())}</span>`:""}
+    <button class="btn" id="quit">End &amp; score</button></div>
+    <div class="progress"><div style="width:${(s.i+1)/s.pool.length*100}%"></div></div>
+    <div class="panel"><span class="tag">${c.topic}</span><p class="q">${esc(c.q)}</p>`;
+  c.shown.forEach((o,k)=>{
+    let cls="";
+    if(reveal){ if(o===c.correct) cls="correct"; else if(o===picked) cls="wrong"; }
+    else if(answered && o===picked) cls="correct\" style=\"border-color:var(--brand);background:var(--brand2)";
+    h+=`<button class="opt ${cls}" data-o="${k}" ${reveal?"disabled":""}>${k+1}. ${esc(o)}</button>`;
+  });
+  if(!answered && c.hint && s.instant) h+= s.showHint?`<div class="hint">💡 ${esc(c.hint)}</div>`:`<button class="btn" id="hint" style="margin-top:6px">Show hint</button>`;
+  if(reveal){
+    const ok=picked===c.correct;
+    h+=`<div class="feedback ${ok?"ok":"bad"}"><b>${ok?"✓ Correct!":"✗ Not quite. The answer is: "+esc(c.correct)}</b>${esc(c.exp)}</div>`;
+  }
+  h+=`<div class="row"><button class="btn" id="back" ${s.i===0?"disabled":""}>← Back</button>
+     <button class="btn primary" id="fwd" ${(!answered && s.instant)?"disabled":""}>${s.i===s.pool.length-1?"Finish":"Next →"}</button></div></div>`;
+  app.innerHTML=h;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ if(reveal)return; s.answers[c.id]=c.shown[+b.dataset.o]; s.showHint=false; renderQ(); });
+  const hb=document.getElementById("hint"); if(hb) hb.onclick=()=>{s.showHint=true;renderQ()};
+  document.getElementById("back").onclick=()=>{s.i--;s.showHint=false;renderQ()};
+  document.getElementById("fwd").onclick=()=>{ if(s.i===s.pool.length-1) finishQuiz(); else {s.i++;s.showHint=false;renderQ();} };
+  document.getElementById("quit").onclick=()=>{ if(confirmEnd()) finishQuiz(); };
+}
+function confirmEnd(){ return Object.keys(state.answers).length>0 || true; }
+function finishQuiz(){
+  clearInterval(timerId);
+  const s=state; const total=s.pool.length;
+  const right=s.pool.filter(c=>s.answers[c.id]===c.correct).length;
+  const pct=Math.round(right/total*100);
+  const prev=store.get("best_"+s.kind,0); if(pct>prev) store.set("best_"+s.kind,pct);
+  const missed=s.pool.filter(c=>s.answers[c.id]!==c.correct);
+  missed.forEach(c=>shaky.add(c.id)); saveShaky();
+  const byTopic={}; s.pool.forEach(c=>{byTopic[c.topic]=byTopic[c.topic]||[0,0];byTopic[c.topic][1]++;if(s.answers[c.id]===c.correct)byTopic[c.topic][0]++;});
+  let h=`<div class="panel"><div class="meta">Your score</div><div class="big">${right} / ${total} (${pct}%)</div>
+   <p>${pct>=90?"Excellent! You're ready.":pct>=75?"Solid. Review the missed ones below.":"Keep going. Re-study the weak topics, then try again."}</p>
+   <table><tr><th>Topic</th><th>Score</th></tr>${Object.entries(byTopic).map(([t,[a,b]])=>`<tr><td>${t}</td><td style="color:${a/b<.7?"var(--bad)":"var(--ok)"}">${a}/${b}</td></tr>`).join("")}</table>
+   <div class="row">${missed.length?`<button class="btn primary" id="retry">Retry the ${missed.length} missed</button>`:""}<button class="btn" id="again">New attempt</button></div>
+   ${missed.length?`<div class="missed"><h3>Review missed questions</h3><p class="meta">These were added to your ★ shaky cards.</p>${missed.map(c=>`<details><summary>${esc(c.q)}</summary><p>${s.answers[c.id]?`Your answer: <span style="color:var(--bad)">${esc(s.answers[c.id])}</span><br>`:"Not answered<br>"}Correct: <b style="color:var(--ok)">${esc(c.correct)}</b></p><p>${esc(c.exp)}</p></details>`).join("")}</div>`:""}
+   </div>`;
+  app.innerHTML=h;
+  const r=document.getElementById("retry"); if(r) r.onclick=()=>runQuiz(s.kind,shuffle(missed),true,0);
+  document.getElementById("again").onclick=()=>quizSetup(s.kind);
+  window.scrollTo(0,0);
+}
+
+/* ---------- nav + keyboard ---------- */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active")); b.classList.add("active");
+  clearInterval(timerId); mode=b.dataset.mode; mode==="flash"?startFlash():quizSetup(mode);
+});
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+  if(state.kind==="flash"){
+    if(e.key===" "){e.preventDefault();state.flipped=!state.flipped;renderFlash()}
+    if(e.key==="ArrowRight")move(1); if(e.key==="ArrowLeft")move(-1);
+  } else if(state.pool && document.querySelector(".opt")){
+    const n=parseInt(e.key); const btns=app.querySelectorAll(".opt:not(:disabled)");
+    if(n>=1&&n<=btns.length) btns[n-1].click();
+    if(e.key==="Enter"||e.key==="ArrowRight"){const f=document.getElementById("fwd");if(f&&!f.disabled)f.click()}
+  }
+});
+startFlash();
+</script>
+</body>
+</html>
